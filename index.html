@@ -876,8 +876,8 @@
     <a href="#applications">적용 분야</a>
     <a href="#credibility">글로벌</a>
     <a href="#partnership" class="nav-cta">파트너십 문의</a>
-    <!-- TODO: 네이버 스마트스토어 판매 페이지 URL로 교체 (예: https://smartstore.naver.com/xxxx) -->
-    <a href="#" class="nav-shop" id="shop-link" target="_blank" rel="noopener noreferrer" aria-label="네이버 스마트스토어에서 제품 구매하기">
+    <!-- 자사몰(neuralli4u.co.kr) 제품 판매 페이지 -->
+    <a href="https://neuralli4u.co.kr" class="nav-shop" id="shop-link" target="_blank" rel="noopener noreferrer" aria-label="자사몰에서 제품 구매하기">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
         <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
         <line x1="3" y1="6" x2="21" y2="6"/>
@@ -899,8 +899,8 @@
   <a href="#credibility">글로벌</a>
   <a href="#contact">Contact</a>
   <a href="#partnership" class="nav-cta">파트너십 문의</a>
-  <!-- TODO: 네이버 스마트스토어 판매 페이지 URL로 교체 -->
-  <a href="#" class="nav-cta nav-shop-mobile" id="shop-link-mobile" target="_blank" rel="noopener noreferrer" style="background:var(--gradient-brand);">제품 판매 (스마트스토어)</a>
+  <!-- 자사몰(neuralli4u.co.kr) 제품 판매 페이지 -->
+  <a href="https://neuralli4u.co.kr" class="nav-cta nav-shop-mobile" id="shop-link-mobile" target="_blank" rel="noopener noreferrer" style="background:var(--gradient-brand);">제품 판매 (자사몰)</a>
 </div>
 
 <main id="main">
@@ -1634,11 +1634,11 @@
 
 <script>
   // ──────────────────────────────────────────────────────────
-  // 🛒 스마트스토어 판매 페이지 URL — 여기 한 줄만 수정하면
+  // 🛒 자사몰 판매 페이지 URL — 여기 한 줄만 수정하면
   //    상단 "제품 판매" 버튼 두 곳(데스크탑/모바일)이 동시에 갱신됩니다.
-  // 예: const SHOP_URL = 'https://smartstore.naver.com/your-store-id';
+  // 예: const SHOP_URL = 'https://neuralli4u.co.kr';
   // ──────────────────────────────────────────────────────────
-  const SHOP_URL = ''; // ← 여기에 스마트스토어 주소를 입력하세요
+  const SHOP_URL = 'https://neuralli4u.co.kr'; // 자사몰 주소
 
   (function applyShopUrl() {
     const links = document.querySelectorAll('#shop-link, #shop-link-mobile');
@@ -1649,7 +1649,7 @@
       links.forEach(a => {
         a.addEventListener('click', (e) => {
           e.preventDefault();
-          alert('스마트스토어 판매 페이지는 곧 오픈 예정입니다. 잠시만 기다려 주세요!');
+          alert('판매 페이지는 곧 오픈 예정입니다. 잠시만 기다려 주세요!');
         });
       });
     }
