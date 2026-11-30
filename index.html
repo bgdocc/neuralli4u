@@ -183,6 +183,17 @@
     .nav-shop svg { width: 15px; height: 15px; }
     .nav-shop.active { background: var(--gradient-brand) !important; color: var(--white) !important; }
 
+    /* Mobile header: 구매하기 버튼 (모바일에서만 표시) */
+    .header-right { display: flex; align-items: center; gap: 8px; }
+    .header-buy {
+      display: none; align-items: center; gap: 6px;
+      padding: 9px 16px; border-radius: 50px;
+      background: var(--gradient-brand); color: var(--white);
+      font-size: 14px; font-weight: 700; white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(16,185,129,0.28);
+    }
+    .header-buy svg { width: 15px; height: 15px; }
+
     /* Mobile nav */
     .menu-toggle {
       display: none; background: transparent; border: none; cursor: pointer;
@@ -840,9 +851,11 @@
       .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; }
       nav { display: none; }
       .menu-toggle { display: inline-flex; }
+      .header-buy { display: inline-flex; }
     }
     @media (max-width: 600px) {
-      header { padding: 0 20px; }
+      header { padding: 0 14px 0 20px; }
+      .header-buy { padding: 8px 14px; font-size: 13px; }
       .container { padding: 0 20px; }
       .papers-grid, .apps-grid { grid-template-columns: 1fr; }
       .hero-stats { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
@@ -886,9 +899,20 @@
       제품 판매
     </a>
   </nav>
-  <button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false">
-    <span></span>
-  </button>
+  <div class="header-right">
+    <!-- 모바일 상단 구매하기 버튼 → 자사몰 -->
+    <a href="https://neuralli4u.co.kr" class="header-buy" id="shop-link-header" target="_blank" rel="noopener noreferrer" aria-label="자사몰에서 제품 구매하기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 0 1-8 0"/>
+      </svg>
+      구매하기
+    </a>
+    <button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false">
+      <span></span>
+    </button>
+  </div>
 </header>
 
 <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
@@ -1641,7 +1665,7 @@
   const SHOP_URL = 'https://neuralli4u.co.kr'; // 자사몰 주소
 
   (function applyShopUrl() {
-    const links = document.querySelectorAll('#shop-link, #shop-link-mobile');
+    const links = document.querySelectorAll('#shop-link, #shop-link-mobile, #shop-link-header');
     if (SHOP_URL) {
       links.forEach(a => { a.href = SHOP_URL; });
     } else {
